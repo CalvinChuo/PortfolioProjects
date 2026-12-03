@@ -106,5 +106,30 @@ join PortfolioProject..CovidVaccination vac
 	and dea.date = vac.date
 where dea.continent is not null
 
+Create View HighestInfectionRate as
+Select location, population, Max(total_cases) as HighestInfection, Max((total_cases/population))*100 as InfectPercentage
+from PortfolioProject..CovidDeaths
+Group by location, Population
+
+Create View HighestDeathRate as
+Select location, Max(cast(total_deaths as int)) as TotalDeathCount
+from PortfolioProject..CovidDeaths
+where continent is not null
+Group by location
+
+Create View HighestDeathRateByContinent as
+Select continent, Max(cast(total_deaths as int)) as TotalDeathCount, Max((total_deaths/population))*100 as DeathPerPopulation
+from PortfolioProject..CovidDeaths
+where continent is not null
+Group by continent
+
+Create View GlobalNumbers as
+Select SUM(new_cases) as TotalCase, sum(cast(new_deaths as float)) as TotalDeaths, sum(cast(new_deaths as float))/sum(new_cases)*100 as DeathPercentage
+from PortfolioProject..CovidDeaths
+where continent is not null
+--Group by date
+
+
+
 Select *
 from PercentPopulationVaccinated
